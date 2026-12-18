@@ -1,4 +1,20 @@
+<div align="center">
+
+<a href="https://hexlet.io/?utm_source=github&utm_medium=link&utm_campaign=js-fastify-rest-api-example">
+    <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Hexlet/brand-assets/master/images/svg/hexlet_wordmark_white_rus.svg">
+        <img src="https://raw.githubusercontent.com/Hexlet/brand-assets/master/images/svg/hexlet_wordmark_primary_rus.svg" alt="Хекслет" height="64">
+    </picture>
+</a>
+
 # Каталог курсов по контракту
+
+[![CI](https://github.com/hexlet-components/js-fastify-rest-api-example/actions/workflows/nodeci.yml/badge.svg)](https://github.com/hexlet-components/js-fastify-rest-api-example/actions/workflows/nodeci.yml)
+[![Check](https://github.com/hexlet-components/js-fastify-rest-api-example/actions/workflows/check.yml/badge.svg)](https://github.com/hexlet-components/js-fastify-rest-api-example/actions/workflows/check.yml)
+
+</div>
+
+Проект создаёт и поддерживает команда [Хекслета](https://hexlet.io/?utm_source=github&utm_medium=link&utm_campaign=js-fastify-rest-api-example), образовательного проекта.
 
 Основное приложение репозитория реализует каталог курсов по новому плану REST API на Fastify и TypeScript. Оно использует PostgreSQL, Drizzle и контракт TypeSpec. Сначала выполните make setup, затем запустите БД и приложение.
 
