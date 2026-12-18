@@ -1,3 +1,4 @@
+import { STATUS_CODES } from "node:http";
 import Fastify from "fastify";
 import glue from "fastify-openapi-glue";
 import responseValidator from "@fastify/response-validation";
@@ -16,7 +17,7 @@ export async function buildServer(options: { databaseUrl?: string } = {}) {
       .code(status)
       .type("application/problem+json")
       .send({
-        title: status >= 500 ? "Internal Server Error" : "Request failed",
+        title: STATUS_CODES[status] ?? "Request failed",
         status,
         detail:
           status >= 500

@@ -27,6 +27,7 @@ test("CRUD preserves data, distinguishes omitted and null, and validates HTTP", 
     assert.equal(invalid.statusCode, 400);
     assert.match(String(invalid.headers["content-type"]), /^application\/problem\+json/);
     assert.equal(invalid.json().status, 400);
+    assert.equal(invalid.json().title, "Bad Request");
     assert.equal((await app.inject(url)).json().title, "Changed");
     const extra = await app.inject({
       method: "POST",
@@ -43,12 +44,17 @@ test("CRUD preserves data, distinguishes omitted and null, and validates HTTP", 
       payload: "wrong",
     });
     assert.equal(media.statusCode, 415);
+    assert.equal(media.json().title, "Unsupported Media Type");
     const deleted = await app.inject({ method: "DELETE", url });
     assert.equal(deleted.statusCode, 204);
     assert.equal(deleted.body, "");
     const absent = await app.inject(url);
     assert.equal(absent.statusCode, 404);
-    assert.equal(absent.json().status, 404);
+    assert.deepEqual(absent.json(), {
+      title: "Not Found",
+      status: 404,
+      detail: "Course not found",
+    });
     const repeated = await app.inject({ method: "DELETE", url });
     assert.equal(repeated.statusCode, 404);
     assert.equal((await app.inject("/courses/0")).statusCode, 400);

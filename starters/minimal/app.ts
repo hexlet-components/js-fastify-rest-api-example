@@ -8,14 +8,17 @@ export async function buildServer() {
   const app = Fastify({ ajv: { customOptions: { removeAdditional: false } } });
   app.setErrorHandler((error, _request, reply) => {
     const status = (error as { statusCode?: number }).statusCode ?? 500;
+    const internal = status >= 500;
     reply
       .code(status)
       .type("application/problem+json")
       .send({
-        type: "https://example.org/problems/invalid",
-        title: "Request failed",
+        type: internal
+          ? "https://example.org/problems/internal"
+          : "https://example.org/problems/invalid",
+        title: internal ? "Internal Server Error" : "Invalid request",
         status,
-        detail: status === 500 ? "Internal Server Error" : (error as Error).message,
+        detail: internal ? "The server could not complete the request" : (error as Error).message,
       });
   });
   await app.register(responseValidator, {
